@@ -1,0 +1,597 @@
+/* ======================================= */
+/*       ESTILOS GERAIS                    */
+/* ======================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: 0.3s ease-in-out;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+:root {
+  /* Definição de Cores em Variáveis CSS */
+  --cor-principal: #38a169; /* Verde IFSC profissional */
+  --cor-secundaria: #185e3a; /* Verde mais escuro para hover */
+  --cor-fundo-claro: #f6f6f6;
+  --cor-texto-principal: #111111;
+  --cor-texto-secundario: #444444;
+  --cor-sidebar-fundo: #9df180;
+  --cor-sidebar-borda: #8ce06c;
+  --cor-erro: #cc0000;
+  --largura-sidebar-fechada: 80px;
+  --largura-sidebar-aberta: 250px;
+  --max-largura-desktop: 1200px; /* Max-width padrão para conteúdo */
+}
+
+body {
+  display: flex;
+  background-color: var(--cor-fundo-claro);
+  color: var(--cor-texto-principal);
+  min-height: 100vh;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ======================================= */
+/*     SIDEBAR INTERATIVA POR HOVER        */
+/* ======================================= */
+
+.sidebar {
+  background-color: var(--cor-sidebar-fundo);
+  width: var(--largura-sidebar-fechada);
+  min-height: 100vh;
+  padding: 20px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: fixed;
+  border-right: 4px solid var(--cor-sidebar-borda);
+  overflow: hidden;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 100;
+}
+
+.sidebar:hover {
+  width: var(--largura-sidebar-aberta);
+}
+
+/* Logo e nome do IFSC */
+.logo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.logo img {
+  width: 80%;
+  max-width: 60px;
+  height: auto;
+  margin: 0 auto 10px auto;
+}
+
+.logo p {
+  font-size: 0.9rem;
+  color: var(--cor-texto-principal);
+  margin-top: 0.5em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease 0.1s;
+  text-align: left;
+  padding-left: 10px;
+}
+
+.sidebar:hover .logo img {
+  max-width: 200px;
+}
+
+.sidebar:hover .logo p {
+  opacity: 1;
+  white-space: normal;
+}
+
+/* ============================= */
+/*   BOTÕES DO MENU              */
+/* ============================= */
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: flex-start;
+  padding-top: 20px;
+}
+
+.menu ul {
+  list-style: none;
+  padding: 0;
+}
+
+.menu li {
+  margin: 8px 0;
+}
+
+.menu a {
+  text-decoration: none;
+  color: var(--cor-texto-principal);
+  padding: 12px 15px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease, font-size 0s;
+}
+
+/* ** ESTILO DO LINK ATIVO ** */
+.menu a.active,
+.menu a[style*="background-color:rgb(146, 233, 155)"] {
+  background-color: var(--cor-principal) !important;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.menu a:hover {
+  background-color: var(--cor-secundaria);
+  color: white;
+  transform: translateX(4px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Esconde texto deixando apenas o emoji */
+.sidebar:not(:hover) .menu a {
+  font-size: 0;
+  justify-content: center;
+}
+
+/* Mostra somente o emoji */
+.sidebar:not(:hover) .menu a::first-letter {
+  font-size: 22px;
+}
+
+/* Sidebar aberta → texto aparece */
+.sidebar:hover .menu a {
+  justify-content: flex-start;
+  font-size: 1rem;
+  padding-left: 20px;
+}
+
+/* ======================================= */
+/*     ÁREA PRINCIPAL E CONTEÚDO          */
+/* ======================================= */
+
+.main-area {
+  margin-left: var(--largura-sidebar-fechada);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* CORREÇÃO: Aumentando o padding inferior para empurrar o rodapé */
+  padding: 30px 30px 60px 30px; 
+  width: calc(100% - var(--largura-sidebar-fechada));
+  transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1), width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar:hover ~ .main-area {
+  margin-left: var(--largura-sidebar-aberta);
+  width: calc(100% - var(--largura-sidebar-aberta));
+}
+
+.content {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max-largura-desktop);
+}
+
+.content h1 {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+  color: var(--cor-principal);
+  border-bottom: 2px solid var(--cor-principal);
+  padding-bottom: 5px;
+}
+
+.content p {
+  font-size: 1.05rem;
+  margin-bottom: 20px;
+  color: var(--cor-texto-secundario);
+  line-height: 1.6;
+}
+
+.content h2 {
+  font-size: 1.5rem;
+  margin-top: 35px;
+  margin-bottom: 15px;
+  color: var(--cor-secundaria);
+}
+
+.foto-ifsc {
+  width: 100%;
+  max-width: 700px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  display: block;
+  margin: 20px auto;
+}
+
+/* IMAGENS INDEX */
+.fotos_gerais {
+  width: 100%;
+  max-width: 320px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin: 0 auto 15px auto;
+}
+
+.mabelIndex h2 {
+  text-align: center;
+  width: 100%;
+  color: var(--cor-principal);
+}
+
+.mabelIndex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: space-around;
+  padding: 20px 0;
+}
+
+.mabelIndex div {
+  flex: 1 1 48%;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: justify;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.mabelIndex div p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-top: 10px;
+  width: 100%;
+  text-align: justify;
+}
+
+/* ALUNOS */
+.workers {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 30px;
+  width: 100%;
+  padding: 30px;
+  text-align: center;
+  border-radius: 12px;
+  background-color: #e9e9e9;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  margin-top: 40px;
+}
+
+.worker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-basis: 200px;
+}
+
+.worker img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--cor-principal);
+  margin-bottom: 10px;
+  box-shadow: 0 0 0 4px rgba(56, 161, 105, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.worker img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 6px var(--cor-secundaria);
+}
+
+.worker figcaption {
+  font-size: 1.1rem;
+  color: var(--cor-texto-principal);
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+/* FOOTER */
+footer {
+  font-style: italic;
+  font-weight: normal;
+  text-align: center;
+  width: 100%;
+  max-width: var(--max-largura-desktop);
+  /* CORREÇÃO: Ajustando margin-top para 0, espaçamento dado pelo gráfico/main-area */
+  margin: 0 auto 20px auto; 
+  padding: 15px;
+  border-top: 1px solid #ccc;
+  color: var(--cor-texto-secundario);
+}
+
+/* ======================================= */
+/*      ESTILOS PÁGINA MABEL (GRÁFICOS)    */
+/* ======================================= */
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 110%;
+  align-items: center;
+  margin: 20px 0;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: white;
+}
+
+form > div {
+  display: flex;
+  flex-direction: column;
+}
+
+form label {
+  font-size: 0.9rem;
+  color: var(--cor-texto-secundario);
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+input[type="date"],
+input[type="number"],
+select {
+  padding: 8px 12px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="date"]:focus,
+input[type="number"]:focus,
+select:focus {
+  border-color: var(--cor-principal);
+  outline: none;
+  box-shadow: 0 0 5px rgba(56, 161, 105, 0.5);
+}
+
+form button {
+  padding: 10px 15px;
+  width: auto;
+  border: 2px solid var(--cor-secundaria);
+  border-radius: 5px;
+  background-color: var(--cor-principal);
+  color: white;
+  font-weight: 600;
+  transition: 0.3s ease;
+  margin-top: 5px;
+}
+
+form button:hover {
+  background-color: var(--cor-secundaria);
+  cursor: pointer;
+  transform: translateY(-2px);
+}
+
+#pErro {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  color: #c93d3d;
+  margin: 10px 0;
+  font-weight: bold;
+  text-align: center;
+}
+
+#pErro:not(:empty) {
+  opacity: 1;
+}
+
+/* CORREÇÃO: Aplicação do margin-bottom ao canvas do gráfico */
+#graficoMabel {
+  max-width: 100%;
+  height: auto;
+  margin-top: 30px;
+  margin-bottom: 60px; /* GARANTINDO O ESPAÇO ABAIXO DO GRÁFICO */
+  padding: 10px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ======================================= */
+/*      ESTILOS PÁGINA RELATÓRIO          */
+/* ======================================= */
+
+.error-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.error-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.error-list li {
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  border-left: 5px solid var(--cor-erro);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.error-list li strong {
+  display: block;
+  font-size: 1.2rem;
+  color: var(--cor-erro);
+  margin-bottom: 10px;
+}
+
+.error-list li p {
+  font-size: 1rem;
+  color: var(--cor-texto-secundario);
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+.error-image {
+  width: 100%;
+  max-width: 600px;
+  max-height: 400px;
+  height: auto;
+  display: block;
+  margin: 15px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* ======================================= */
+/*      RESPONSIVIDADE (Centralização Corrigida)          */
+/* ======================================= */
+
+/* Telas Pequenas/Tablets */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 0;
+    padding: 0;
+    transition: width 0.4s ease;
+  }
+
+  .sidebar:hover {
+    width: var(--largura-sidebar-aberta);
+    padding: 20px 10px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .main-area {
+    margin-left: 0;
+    width: 100%;
+    /* CORREÇÃO: Padding inferior para mobile */
+    padding: 20px 20px 60px 20px; 
+    transition: margin-left 0.4s ease, width 0.4s ease;
+  }
+
+  .sidebar:hover ~ .main-area {
+    margin-left: 0;
+    width: 100%;
+  }
+  
+  /* Formulário em coluna para mobile */
+  form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  form button {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .mabelIndex div {
+    flex: 1 1 100%;
+    min-height: auto;
+  }
+
+  .worker img {
+    width: 150px;
+    height: 150px;
+  }
+
+  .workers {
+    gap: 20px;
+    padding: 20px;
+  }
+}
+
+/* Desktops */
+@media (min-width: 1024px) {
+  .main-area {
+    padding: 40px;
+  }
+
+  .content h1 {
+    font-size: 2.5rem;
+  }
+
+  .mabelIndex div {
+    flex: 1 1 48%;
+  }
+}
+
+/* Monitores grandes (A partir de 1366px) */
+@media (min-width: 1366px) {
+  .main-area {
+    /* Ocupa 100% do espaço disponível. A centralização é feita no .content */
+    max-width: none; 
+    /* CORREÇÃO: Padding inferior maior para telas grandes */
+    padding: 50px 50px 80px 50px;
+  }
+  
+  /* CENTRALIZAÇÃO CORRETA: O conteúdo interno é que recebe o max-width e a margem */
+  .content, footer {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .workers {
+    max-width: 1200px;
+    margin: 40px auto;
+    gap: 60px;
+    padding: 50px;
+  }
+}
+
+/* Monitores muito grandes */
+@media (min-width: 1800px) {
+  .main-area {
+    max-width: none; 
+    padding: 60px 60px 100px 60px;
+  }
+
+  .content, footer {
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+
+  .workers {
+    max-width: 1500px;
+    padding: 60px;
+    gap: 80px;
+  }
+
+  .worker img {
+    width: 250px;
+    height: 250px;
+  }
+
+  .worker figcaption {
+    font-size: 1.4rem;
+  }
+
+  .mabelIndex div {
+    min-height: 450px;
+  }
+}

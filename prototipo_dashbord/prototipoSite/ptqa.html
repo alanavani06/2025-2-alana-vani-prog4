@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IFSC - PTQA</title>
+  <link rel="stylesheet" href="./CSS/style.css">
+  <link rel="shortcut icon" href="./Images/logo_if.svg.png" type="image/x-icon">
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Sidebar com logo e navegação -->
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="./Images/ifsclogo.png" alt="Logo IFSC">
+        <p>
+          INSTITUTO FEDERAL<br>
+          <strong>Santa Catarina<br>Câmpus Chapecó</strong>
+        </p>
+      </div>
+
+      <nav class="menu">
+        <ul>
+          <li><a href="index.html">🏠 Início</a></li>
+          <li><a href="mabel.html">🐝 Mabel</a></li>
+          <li><a href="ptqa.html" style="background-color:rgb(146, 233, 155)">📁PTQA</a></li>
+          <li><a href="relatorio.html">📊Relatório</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Área principal -->
+    <div class="main-area">
+
+      <main class="content">
+        <h1>PTQA</h1>
+        <p>
+          Gráficos trazendo os dados lalala
+        </p>
+
+        <select id="selectPTQA" required>
+            <!-- PTQA -->
+            <option value="1">Média diária CO2</option>
+            <option value="2">Valor Máximo CO2</option>
+            <option value="3">Leituras Acima De 1000 - CO2</option>
+            <option value="4">TVOC Acima De 200</option>
+            <option value="5">Max. Min. Med. PTQA</option>
+            <option value="6">Média Gases</option>
+            <option value="7">Nível</option>
+            <option value="8">Pressão Mínima</option>
+            <option value="9">Pressão</option>
+            <option value="10">Registros Ótimos</option>
+            <option value="11">Registros</option>
+            <option value="12">Umid. Média</option>
+            <option value="13">Umidade</option>
+            
+        </select>
+
+        <form>
+          <div>
+            <label>Data inicial</label>
+            <input type="date" id="dataInicial" placeholder="dd/mm/aaaa">
+          </div>
+
+          <div>
+            <label>Data Final</label>
+            <input type="date" id="dataFinal" placeholder="dd/mm/aaaa">
+          </div>
+
+          <div>
+            <label>Filtro de Amostragem</label>
+            <input type="number" id="filtroFrequencia" value="20">
+          </div>
+
+          <button type="button" id="botaoData">Filtrar</button>
+          <!-- PASSAR ESSA INFO COM EVENTLISTENER, ADICIONAR NA URL COMO PARAMETRO NO MEU SCRIPT -->
+        </form>
+
+        <p id="pErro"></p>
+
+        
+        <canvas id="graficoMabel">
+        </canvas>
+
+
+
+      </main>
+
+      
+
+      <!-- Rodapé comum -->
+      <footer>
+        <p>&copy; Feito por Alana, Murilo e Samuel</p>
+      </footer>
+      <!-- chart.js --> 
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> 
+      <script src="./JS/scriptGraficos.js"></script> 
+
+    </div> <!-- fim main-area -->
+  </div> <!-- fim container -->
+</body>
+</html>

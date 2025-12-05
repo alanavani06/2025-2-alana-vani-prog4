@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IFSC - Relatório</title>
+  <link rel="stylesheet" href="./CSS/style.css">
+  <link rel="shortcut icon" href="./Images/logo_if.svg.png" type="image/x-icon">
+</head>
+
+<body>
+  <div class="container">
+    <!-- Sidebar com logo e navegação -->
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="./Images/ifsclogo.png" alt="Logo IFSC">
+        <p>
+          INSTITUTO FEDERAL<br>
+          <strong>Santa Catarina<br>Câmpus Chapecó</strong>
+        </p>
+      </div>
+      <nav class="menu">
+        <ul>
+          <li><a href="index.html">🏠 Início</a></li>
+          <li><a href="mabel.html">🐝 Mabel</a></li>
+          <li><a href="ptqa.html">📁PTQA</a></li>
+          <li><a href="relatorio.html" style="background-color:rgb(146, 233, 155)">📊Relatório</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Área principal -->
+    <div class="main-area">
+      <main class="content">
+        <h1>Relatório</h1>
+        <p>
+          O nosso relatório constará demosntrações teóricas e visuais dos erros que surgiram no decorrer do projeto. Vamos apresentar erros de console, lógica, redirecionamento, fetch, entre outros.
+        </p>
+
+        <!-- Lista de Erros -->
+        <section class="error-list">
+          <h2>Lista de Erros</h2>
+          <ul>
+            <li>
+              <strong>Erro 1: Equívoco na chamada PHP: Tabela incorreta</strong>
+              <br>
+              <img src="./Images/erro1.jpg" alt="Erro 1" class="error-image">
+              <p>Esse erro foi causado devido à distinção dos nomes das tabelas: tentávamos obter dados de um campo presente na tabela Mabel, enquanto estes só exisitam na tabela PTQA.</p>
+            </li>
+
+            <li>
+              <strong>Erro 2: Fetch de link incorreta</strong>
+              <br>
+              <img src="../prototipoSite/Images/erro2.jpg" alt="Erro 2" class="error-image">
+              <p>Esse erro foi causado devido à montagem incorreta no script JS; tentávamos montar o link da qual as informações seriam obtidas <strong>construindo-o</strong> através da inserção dos parâmetros diretamente na url.
+              <br> Porém a falta de um ponto foi crítica para prejudicar o recebimento dos dados.</p>
+              <img src="../prototipoSite/Images/erro3.jpg" alt="Erro 3" class="error-image">
+            </li>
+
+            <li>
+              <strong>Erro 3: Erro no fechamento </strong>
+              <br>
+              <img src="../prototipoSite/Images/erro4.png" alt="Erro 4" class="error-image">
+              <p>Esse erro foi causado devido à presença de mais de um fechamento no código PHP.</p>
+            </li>
+
+            <li>
+              <strong>Erro 4: Gráfico criado, porém sem dados?</strong>
+              <br>
+              <img src="../prototipoSite/Images/erro5.jpeg" alt="Erro 5" class="error-image">
+              <p>Esse erro foi causado devido à distinção nos nomes das datas entre as tabelas;
+                <br> Isso porque, na tabela Mabel, são chamados <strong>datainclusao e horainclusao;</strong>
+                Enquanto na tabela PTQA são chamados <strong>dataleitura e horaleitura;</strong>
+                Isso fez com que fosse necessário verificar qual página é qual, e depois acertar o nome das datas para evitar o gráfico com UNDEFINED.
+              </p>
+              <img src="../prototipoSite/Images/erro6.png" alt="Erro 6" class="error-image">
+            </li>
+          </ul>
+        </section>
+
+      </main>
+
+      <!-- Rodapé comum -->
+      <footer>
+        <p>&copy; Feito por Alana, Murilo e Samuel</p>
+      </footer>
+
+      <!-- chart.js --> 
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> 
+      <script src="./JS/scriptGraficos.js"></script>
+    </div> <!-- fim main-area -->
+  </div> <!-- fim container -->
+</body>
+
+</html>

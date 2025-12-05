@@ -1,0 +1,13 @@
+GRAFICO 
+1 - Xampp -> importar banco, sql myadmin
+2 - Conectabanco (tem que ter o nome exato do banco em $db, sem senha)
+3 - Consulta (sql + json.encode no final do codigo -> resultado em json)
+4.1 - JS - criar uma variável com a url do resultado em json + datas parametro
+4.2 - JS - fetch(https://localhost/repositorio/...?dataInicial={valorDataInicial})
+5 - HTML - incluir a referência do JS + <canvas> com id
+6 - JS - adicionar dados ao gráfico, com variavel data e funções map
+SEMPRE abrir o site pelo localhost, live server n retorna json
+
+to do:
+- ajeitar responsividade dos alunos, graficos, imagens e textos
+- fazer o relatorio

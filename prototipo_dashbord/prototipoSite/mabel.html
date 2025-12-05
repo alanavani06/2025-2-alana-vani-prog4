@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IFSC - Mabel</title>
+  <link rel="stylesheet" href="./CSS/style.css">
+  <link rel="shortcut icon" href="./Images/logo_if.svg.png" type="image/x-icon">
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Sidebar com logo e navegação -->
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="./Images/ifsclogo.png" alt="Logo IFSC">
+        <p>
+          INSTITUTO FEDERAL<br>
+          <strong>Santa Catarina<br>Câmpus Chapecó</strong>
+        </p>
+      </div>
+
+      <nav class="menu">
+        <ul>
+          <li><a href="index.html">🏠 Início</a></li>
+          <li><a href="mabel.html" style="background-color:rgb(146, 233, 155)">🐝 Mabel</a></li>
+          <li><a href="ptqa.html">📁PTQA</a></li>
+          <li><a href="relatorio.html">📊Relatório</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Área principal -->
+    <div class="main-area">
+
+      <main class="content">
+        <h1>Mabel</h1>
+        <p>Gráficos trazendo os dados lalala</p>
+
+        <div>
+          <select id="selectMabel" required>        
+            <!-- MABEL -->
+            <option value="14">Umidade Externa</option>
+            <option value="15">Umidade Interna</option>
+            <option value="16">Mabel</option>
+            <option value="17">Média Umid. Externa</option>
+            <option value="18">Média Umid. Interna</option>
+            <option value="19">Média Temp. Externa</option>
+            <option value="20">Média Temp. Interna</option>
+            <option value="21">Ninhos</option>
+            <option value="22">Ninho Maior</option>
+            <option value="23">Ninho Menor</option>
+            <option value="24">Temp. Externa</option>
+            <option value="25">Temp. Interna</option>
+            <option value="26">Temp. In. e Ex. Diferença</option>
+          </select>
+        </div>
+        
+        
+
+        <form>
+          <div>
+            <label>Data inicial</label>
+            <input type="date" id="dataInicial" placeholder="dd/mm/aaaa">
+          </div>
+
+          <div>
+            <label>Data Final</label>
+            <input type="date" id="dataFinal" placeholder="dd/mm/aaaa">
+          </div>
+
+          <div>
+            <label>Filtro de Amostragem</label>
+            <input type="number" id="filtroFrequencia" value="20">
+          </div>
+
+          <button type="button" id="botaoData">Filtrar</button>
+          <!-- PASSAR ESSA INFO COM EVENTLISTENER, ADICIONAR NA URL COMO PARAMETRO NO MEU SCRIPT -->
+        </form>
+
+        <p id="pErro"></p>
+
+        
+        <canvas id="graficoMabel">
+        </canvas>
+
+
+      </main>
+
+      <!-- Rodapé comum -->
+      <footer>
+        <p>&copy; Feito por Alana, Murilo e Samuel</p>
+      </footer>
+      <!-- chart.js --> 
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> 
+      <script src="./JS/scriptGraficos.js"></script> 
+
+    </div> <!-- fim main-area -->
+  </div> <!-- fim container -->
+</body>
+</html>
